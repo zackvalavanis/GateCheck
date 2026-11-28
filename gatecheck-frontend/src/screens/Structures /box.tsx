@@ -28,6 +28,24 @@ export default function BoxBasic() {
       }
     }
     get_gates();
+
+    const id = setInterval(async () => {
+      const res2 = await fetch("/api/next", {
+        "method": "POST"
+      })
+      const data = await res2.json();
+      if (!res2.ok) {
+        console.log("No response")
+        return;
+      } else {
+        get_gates();
+      }
+      if (data.done) {
+        clearInterval(id);
+        return;
+      }
+    }, 1)
+    return () => clearInterval(id);
   }, [])
 
 
