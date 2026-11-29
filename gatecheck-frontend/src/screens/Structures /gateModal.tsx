@@ -1,5 +1,5 @@
 import type { GateModalType } from "../../types/types"
-
+import './gateModal.css'
 export function GateModal({ show, onClose, gates }: GateModalType) {
 
   if (!show) {
@@ -17,20 +17,37 @@ export function GateModal({ show, onClose, gates }: GateModalType) {
   }
 
   return (
-    <>
-      <p>Hello</p>
-      <p>{gates?.gate_id}</p>
-      {flights?.map((fli) => (
-        <div>
-          <p>{fli.airport}</p>
-          <p>{fli.flight}</p>
-          <p>{format_time(fli.low)}</p>
-          <p>{format_time(fli.high)}</p>
-        </div >
-      ))
-      }
+    <div className='modal-background' onClick={onClose}>
+      <div className='modal-info'>
+        <div className="modal-header">
+          <p>Gate: {gates?.gate_id}</p>
+        </div>
 
+        <div className='flights-info'>
+          <table className='table'>
+            <thead>
+              <tr>
+                <td>Airport</td>
+                <td>Flight</td>
+                <td>Arrival</td>
+                <td>Departure</td>
+              </tr>
+            </thead>
+            <tbody>
+              {flights?.map((fli) => (
+                <tr>
+                  <td>{fli.airport}</td>
+                  <td>{fli.flight}</td>
+                  <td>{format_time(fli.low)}</td>
+                  <td>{format_time(fli.high)}</td>
+                </tr>
+              ))
+              }
+            </tbody>
+          </table>
+        </div >
+      </div>
       <button onClick={onClose}>Close</button>
-    </>
+    </div>
   )
 }
