@@ -74,10 +74,10 @@ GateCheck/
 │   │   └── ord.json
 │   ├── tests/
 │   │   └── test_app.cpp
-│   └── third_party/          # used by the server
+│   └── third_party/          # server & json 
 │       ├── httplib.h
 │       └── json.hpp
-└── Frontend/
+└── gatecheck-frontend/
     └── src/
         ├── assets/
         ├── screens/
@@ -93,6 +93,67 @@ GateCheck/
         ├── index.css
         └── main.tsx
 ```
+
+
+# Installation / Setup
+
+### Prerequisites
+- A C++ compiler with C++17 support
+- Node.js 18+ and pnpm
+- make, cmake
+
+### 1. Clone the Repo 
+```bash
+git clone https://github.com/zackvalavanis/GateCheck.git
+cd GateCheck
+```
+
+### 2. Build The Backend
+```bash
+cd backend 
+cd build
+cmake ..
+make
+```
+If buiild in the gitignore file: 
+
+```
+mkdir -p buiild && cd build 
+```
+
+### 3. Run the Backend
+From `backend/build`:
+- `./run_server`: starts the API server the frontend talks to
+- `./run_app`: runs the simulator in the terminal
+- `./run_tests`: runs the test suite
+
+
+### 4. Run the Frontend
+In a second terminal, from the repo root: 
+```bash
+cd gatecheck-frontend
+pnpm install
+pnpm dev
+```
+Then open http://localhost:5173
+
+> Start the backend first, then the frontend since the frontend auto loads backend data on start. 
+
+
+# Usage
+
+
+# Application Demo 
+
+
+# Testing
+
+
+
+# References
+
+
+
 
 # What it does
 - Loads a day's flight schedule for a gate from a json file (This will eventually load in an external API)
@@ -119,6 +180,15 @@ GateCheck/
 ## Times 
 - Times are stored as minutes since midnight (8:30 --> 510), which keeps the tree working with plain integers.
 
+
+
+
+
+
+
+
+
+
 ## Tech Stack
 Backend 
 - C++, Cmake, cpp-httplib, nlohmann/json
@@ -126,9 +196,14 @@ Backend
 Frontend:
 - React, Typescript, VITE
 
-
-
 # References
 
 https://www.cs.princeton.edu/courses/archive/spr15/cos226/lectures/99GeometricSearch.pdf
+
+https://github.com/yhirose/cpp-httplib
+https://yhirose.github.io/cpp-httplib/en/
+
+
+
+
 
