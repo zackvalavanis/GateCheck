@@ -6,10 +6,12 @@
   - [Interval Search Tree](#interval-search-tree)
 - [Features](#features)
   - [Application Features](#application-features)
+  - [Server Features](#server-features)
   - [Interval Search Tree Operations](#interval-search-tree-operations)
-  - [Implementation: Interval Search Tree](#implementation-interval-search-tree)
-    - [Public](#public)
-    - [Private](#private)
+  - [Min-Heap Priority Queue Operations](#min-heap-priority-queue-operations)
+- [Implementation](#implementation)
+  - [Interval Search Tree Implementation](#interval-search-tree-implementation)
+  - [Min-Heap Priority Queue Implementation](#min-heap-priority-queue-implementation)
 - [File Structure](#file-structure)
 - [Installation / Setup](#installation--setup)
   - [Prerequisites](#prerequisites)
@@ -20,25 +22,30 @@
 - [Usage](#usage)
 - [Application Demo](#application-demo)
 - [Testing](#testing)
-- [How It Works](#how-it-works)
-  - [The Interval Tree](#the-interval-tree)
-  - [Half-Open Intervals](#half-open-intervals)
-  - [Times](#times)
 - [Tech Stack](#tech-stack)
 - [References](#references)
 
-# Introduction
-GateCheck is a flight-to-gate assignment simulator with a C++ backend, built around an interval tree and a min-heap priority queue, and a React + TypeScript frontend. When the server starts (`./run_server`), it creates an empty interval tree for every gate and loads the day's flights into the priority queue, ordered by arrival time. Flights then pop off the queue one at a time [when the frontend requests `GET /api/state` / on their own]. For each flight, the backend checks the gates' interval trees for a conflict and assigns it to the first open gate, so no two flights ever overlap at the same gate. The frontend displays each gate's schedule as flights are assigned.
+## Introduction
+GateCheck is a flight-to-gate assignment simulator with a C++ backend, built around an interval tree and a min-heap priority queue, and a React + TypeScript frontend. When the server starts (`./run_server`), it creates an empty interval tree for every gate and loads the day's flights into the priority queue, ordered by arrival time. Flights then pop off the queue one at a time when the frontend requests `POST /api/next`. For each flight, the backend checks the gates' interval trees for a conflict and assigns it to the first open gate, so no two flights ever overlap at the same gate. The frontend displays each gate's schedule as flights are assigned.
 
-## Why I Built This
+### Why I Built This
 Whenever I land at O'hare airport here in my hometown of chicago, even if we land early, we end up sitting on the tarmac for at minimum, 30 minutes. There has to be a better way. I decided to make a project that would automatically assign flights to gates as they come in and out of the airport. This is GateCheck. 
 
-## Interval Search Tree
+### Interval Search Tree
 The data structure that I chose for this project was an interval search tree. The interval search tree is a variant of a binary search tree. Each node in an interval search tree stores a half open interval [low, high) ordered by its low endpoint, plus one extra field: max. Max is the largest "high" endpoint anywhere in that node's subtree. This one field is what makes the interval tree interesting. When searching for overlaps, if a subtree's max is at or before the query's start, nothing in it can overlap so the whole subtree is skipped. This lets a balanced tree insert and delete in O(Log N). It also allows finding all k intervals overlapping in O(Log N + k). I chose this because assigning a flight to a gate seems like the perfect fit for this data structure. We can compare flight arrival and departure times quickly. This also theoretically would help me find a certain flight at a certain gate quickly should I have added that functionality. 
 
 Essentially, flights have an interval of time in which they arrive and depart, and we check each gate to ensure that there is no conflict before assigning it to that particular gate. The MVP of this project will just take in new flights and will not include delays or cancelations. I look forward to building that out more once I get the MVP done. 
  
 ## Features
+
+### Application Features
+- Loads O'Hare's gate layout from ord.json on the backend
+- Streams in arriving flights with no preassigned gate
+- Orders arrivals with a custom priority queue
+- Assigns each flight to the first open gate (one interval tree for each gate)
+- Renders the airport and gates in React frontend and updates as the flights arrive
+- REST API server connecting the C++ backend to the React frontend
+
 
 ### Server Features
 - Runs on `http://localhost:8080`
@@ -52,14 +59,6 @@ Essentially, flights have an interval of time in which they arrive and depart, a
 | POST | `/api/conflicts` | Takes a flight (`low`, `high`, `airport`, `flight`, `gate_id`) and returns the flights it would overlap at that gate |
 | POST | `/api/intervals` | Manually inserts a flight into a specific gate |
 
-### Application Features
-- Loads O'Hare's gate layout from ord.json on the backend
-- Streams in arriving flights with no preassigned gate
-- Orders arrivals with a custom priority queue
-- Assigns each flight to the first open gate (one interval tree for each gate)
-- Renders the airport and gates in React frontend and updates as the flights arrive
-- REST API server connecting the C++ backend to the React frontend
-
 ### Interval Search Tree Operations
 - **Insert:** adds a flight's time interval to the gate's tree
 - **Find Conflicts** returns every scheduled interval that overlaps a given flights
@@ -68,10 +67,14 @@ Essentially, flights have an interval of time in which they arrive and depart, a
 - **Report** prints the tree in order with each nodes (low, high and max)
 - **Get_Root** returns the tree's root node
 
-### Implementation: Interval Search Tree
+### Min-Heap Priority Queue Operations
 
-#### Public: 
 
+## Implementation
+
+### Interval Search Tree Implementation
+
+#### Public:
 - Constructor
 
 ```cpp
@@ -258,7 +261,7 @@ Node *Interval_Tree::Get_Root()
 - Find Helper
 - All Helper
 
-### Min-Heap Priority Queue Operations
+
 
 
 ### Min-Heap Priority Queue Implementation
@@ -357,7 +360,6 @@ Then open http://localhost:5173
 
 > Start the backend first, then the frontend since the frontend auto loads backend data on start. 
 
-
 ## Usage
 
 
@@ -365,46 +367,6 @@ Then open http://localhost:5173
 
 
 ## Testing
-
-
-
-## References
-
-
-
-
-## What it does
-- Loads a day's flight schedule for a gate from a json file (This will eventually load in an external API)
-- Stores each flights gate, flight number, arrival and departure in an interval tree
-- finds every flight that conflicts with a given time window
-- serves the data over a small HTTP API to a React typescript frontend which displays the simulation.
-
-# How it works
-
-## The interval tree
-- Each flight is an interval [arrive, depart), stored within a binary search tree.
-- key:The intervals start time (low), so the tree is ordered on arrival.
-- Augmented value: Each node also stores a max, the latest end time anywhere in its subtree.
-
-- Max is what makes searching fast. Wjen looking for conflics within a window, the search skips:
-  1. Any subtree whose max is at or before the query start. Every flight in it has already left
-  2. Everything to the right of a node that starts at or after the query end. Those flights all arrive too late.
-
-## Half open Intervals
-- Intervals are have open [low, high). This means that a flight departing at 9:15 does not conflict with on arriving at 9:15.
-- Two intervals overlap when:
-- a.low < b.high && b.low < a.high
-
-## Times 
-- Times are stored as minutes since midnight (8:30 --> 510), which keeps the tree working with plain integers.
-
-
-
-
-
-
-
-
 
 
 ## Tech Stack
@@ -417,9 +379,19 @@ Frontend:
 # References
 
 https://www.cs.princeton.edu/courses/archive/spr15/cos226/lectures/99GeometricSearch.pdf
-
+https://itsmattgeorge.com/blog/the-interval-tree
 https://github.com/yhirose/cpp-httplib
 https://yhirose.github.io/cpp-httplib/en/
+
+
+
+
+
+
+
+
+
+
 
 
 
