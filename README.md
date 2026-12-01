@@ -53,62 +53,46 @@ The data structure that I chose for this project was an interval search tree. Th
 
 # File Structure
 
-- Backend 
-  - app
-    - main.cpp
-    - server.cpp
-  - build 
-    - Make
-    - run_app
-    - run_server
-    - run_tests
-  - code
-    - interval_tree.cpp
-    - interval_tree.h
-    - priority_queue.cpp
-    - priority_queue.h
-  - data
-    - flights.json 
-    - ord.json
-  - tests
-    - test_app.cpp
-  - third_party (For server)
-    - httplib.h
-    - json.hpp
-- Frontend 
-  - src 
-    - assets
-    - screens
-      - AirportSim
-      - Footer 
-      - Header
-      - HomePage
-      - Structures
-    - types 
-      - types.ts
-    - app.tsx
-    - app.css
-    - index.css
-    - main.tsx
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
+GateCheck/
+├── Backend/
+│   ├── app/
+│   │   ├── main.cpp
+│   │   └── server.cpp
+│   ├── build/
+│   │   ├── Make
+│   │   ├── run_app
+│   │   ├── run_server
+│   │   └── run_tests
+│   ├── code/
+│   │   ├── interval_tree.cpp
+│   │   ├── interval_tree.h
+│   │   ├── priority_queue.cpp
+│   │   └── priority_queue.h
+│   ├── data/
+│   │   ├── flights.json
+│   │   └── ord.json
+│   ├── tests/
+│   │   └── test_app.cpp
+│   └── third_party/          # used by the server
+│       ├── httplib.h
+│       └── json.hpp
+└── Frontend/
+    └── src/
+        ├── assets/
+        ├── screens/
+        │   ├── AirportSim/
+        │   ├── Footer/
+        │   ├── Header/
+        │   ├── HomePage/
+        │   └── Structures/
+        ├── types/
+        │   └── types.ts
+        ├── app.tsx
+        ├── app.css
+        ├── index.css
+        └── main.tsx
+```
 
 # What it does
 - Loads a day's flight schedule for a gate from a json file (This will eventually load in an external API)
