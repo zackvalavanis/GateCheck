@@ -15,7 +15,28 @@ The data structure that I chose for this project was an interval search tree. Th
  
 # Features
 ## Interval Search Tree Operations
-- 
+### Public: 
+- Constructor
+- Insert Interval 
+  - This member function takes 5 arguments (low, high, aiport, flight, gate_id)
+  - First the function checks if the root is equal to nullptr. If it is we can set the root to a new node containing the arguments we passed into the function. Then we can return early. 
+  - If root doesn't equal nullptr, we can now iterate through the tree with the while loop. First we set the max to the greater of the current max or the intervals high value. This ensures that the max value is the latest end time of any interval in its subtree. This allows us to skip pieces of the tree when we ultimately search for conflicts. Now we check if the low value is less than the current nodes low value. If it is, we know that were traversing left exactly like in a binary search tree. We check if the left pointer points to nullptr. If it does we can set that pointer to the new node. If not we move the node that the left pointer points to. The same thing is done on the right side including if the low values are equal. Thus, just like with a Binary Search Tree, we insert the interval into the correct place in the tree. 
+- Report
+  - Just like with the binary search tree I chose to write up a report function that just allows the user to see the tree that we built. It uses in-order recursive traversal to cover each of the nodes in the tree and returns the left trees (low, high and max), the roots (low, high and max), then the right side of the trees(low, high and max). 
+
+- Interval Overlap
+- Find Conflicts
+- All Intervals
+- Get Root 
+### Private: 
+- New Node
+- Destructor
+- Update Maximum
+- Find Helper
+- All Helper
+
+
+
 
 # What it does
 - Loads a day's flight schedule for a gate from a json file (This will eventually load in an external API)
