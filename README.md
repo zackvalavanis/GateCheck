@@ -28,9 +28,9 @@
 - [References](#references)
 
 # Introduction
-GateCheck is an application with a C++ backend, built around an interval tree, priority queue, and a React + TypeScript frontend. It automatically assigns each arriving flight to an open gate at a simulated airport. Each gate at the simulated airport is an interval tree which stores flights as they pop off of the priority queue. Once they pop off the queue. The flights are assigned gates based on availability. 
+GateCheck is a flight-to-gate assignment simulator with a C++ backend, built around an interval tree and a min-heap priority queue, and a React + TypeScript frontend. When the server starts (`./run_server`), it creates an empty interval tree for every gate and loads the day's flights into the priority queue, ordered by arrival time. Flights then pop off the queue one at a time [when the frontend requests `GET /api/state` / on their own]. For each flight, the backend checks the gates' interval trees for a conflict and assigns it to the first open gate, so no two flights ever overlap at the same gate. The frontend displays each gate's schedule as flights are assigned.
 
-## Why I built this
+## Why I Built This
 Whenever I land at O'hare airport here in my hometown of chicago, even if we land early, we end up sitting on the tarmac for at minimum, 30 minutes. There has to be a better way. I decided to make a project that would automatically assign flights to gates as they come in and out of the airport. This is GateCheck. 
 
 ## Interval Search Tree
@@ -40,6 +40,18 @@ Essentially, flights have an interval of time in which they arrive and depart, a
  
 ## Features
 
+### Server Features
+- Runs on `http://localhost:8080`
+- On startup, loads `flights.json` into the priority queue (ordered by arrival time) and creates an empty interval tree for each gate in `ord.json`
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/next` | Pops the next arriving flight and assigns it to the first open gate. Returns the flight and its `gate_id` (`""` if no gate was free), or `{"done": true}` when the queue is empty |
+| GET | `/api/state` | Returns every gate with its assigned flights, sorted by arrival |
+| GET | `/api/all_intervals` | Returns every scheduled flight across all gates as one list |
+| POST | `/api/conflicts` | Takes a flight (`low`, `high`, `airport`, `flight`, `gate_id`) and returns the flights it would overlap at that gate |
+| POST | `/api/intervals` | Manually inserts a flight into a specific gate |
+
 ### Application Features
 - Loads O'Hare's gate layout from ord.json on the backend
 - Streams in arriving flights with no preassigned gate
@@ -47,9 +59,6 @@ Essentially, flights have an interval of time in which they arrive and depart, a
 - Assigns each flight to the first open gate (one interval tree for each gate)
 - Renders the airport and gates in React frontend and updates as the flights arrive
 - REST API server connecting the C++ backend to the React frontend
-
-
-
 
 ### Interval Search Tree Operations
 - **Insert:** adds a flight's time interval to the gate's tree
@@ -61,7 +70,7 @@ Essentially, flights have an interval of time in which they arrive and depart, a
 
 ### Implementation: Interval Search Tree
 
-### Public: 
+#### Public: 
 
 - Constructor
 
@@ -242,12 +251,19 @@ Node *Interval_Tree::Get_Root()
 }
 ```
 
-### Private: 
+#### Private: 
 - New Node
 - Destructor
 - Update Maximum
 - Find Helper
 - All Helper
+
+### Min-Heap Priority Queue Operations
+
+
+### Min-Heap Priority Queue Implementation
+#### Public: 
+#### Private: 
 
 
 ## File Structure
