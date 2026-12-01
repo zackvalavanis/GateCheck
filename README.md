@@ -25,9 +25,25 @@ The data structure that I chose for this project was an interval search tree. Th
   - Just like with the binary search tree I chose to write up a report function that just allows the user to see the tree that we built. It uses in-order recursive traversal to cover each of the nodes in the tree and returns the left trees (low, high and max), the roots (low, high and max), then the right side of the trees(low, high and max). 
 
 - Interval Overlap
+  - Calling interval overlap on the tree is our check if two flights overlap each other. Two intervals are given as arguments to this function. The first check is that theyre at the same airport and the same gate. If they fail either of those checks we can simply return. If they pass we have two nested if statements to check if either: 
+
+   (a.high <= b.high && a.high > b.low or b.high <= a.high and b.high > a.low)
+
+   (a.low >= b.low && a.low < b.high or b.low >= a.low && b.low < a.high)
+
+  - Either of these being would return true and wed know that there was an overlap between these two flights.   
+
+
 - Find Conflicts
+  - We also can find conflicts of a certain interval. This function takes in an interval(low, high, airport, flight, gate_id). It then creates a vector of intervals which will store all of the intervals that it conflicts with. Intervals are half open so a flight leaving at 10am does not conflict with a flight arriving at 10am. The search calls a helper function which walksthe tree recursively and skips subtrees that cannot contain an overlap. If a nodes max value is less than or equal to the queries start, nothing in that subtree reaches the query so it can be skipped. You can also skip if a nodes start time is greater than or equal to the queries end. Nothing in its right subtree could overlap. Results come back sorted by start time since the recursion is done in order. 
+
 - All Intervals
+  - 
+
+
 - Get Root 
+  - Like with the binary search tree implementation we need a way to find the root so we can traverse each of the interval trees. This simply returns that. 
+
 ### Private: 
 - New Node
 - Destructor
