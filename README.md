@@ -115,10 +115,13 @@ cd build
 cmake ..
 make
 ```
-If buiild in the gitignore file: 
 
+If the build file does not show up on git clone: 
 ```
-mkdir -p buiild && cd build 
+cd backend
+mkdir -p build && cd build 
+cmake .. 
+make
 ```
 
 ### 3. Run the Backend
