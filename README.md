@@ -1,4 +1,4 @@
-# GateCheck 
+# GateCheck - Interval Search Tree and Min-Heap Priority Queue Flight Assignment Simulator
 
 ## Table of Contents
 - [Introduction](#introduction)
@@ -27,11 +27,8 @@
 - [Tech Stack](#tech-stack)
 - [References](#references)
 
-
-## Interval Search Tree and Min-Heap Priority Queue Flight Assignment Simulator
-GateCheck is an application with a C++ backend, built around an interval tree, priority queue, and a React + TypeScript frontend. It automatically assigns each arriving flight to an open gate at a simulated airport. Each gate at the simulated airport is an interval tree which stores flights as they pop off of the priority queue. Once they pop off the queue. The flights are assigned gates based on availability. 
-
 # Introduction
+GateCheck is an application with a C++ backend, built around an interval tree, priority queue, and a React + TypeScript frontend. It automatically assigns each arriving flight to an open gate at a simulated airport. Each gate at the simulated airport is an interval tree which stores flights as they pop off of the priority queue. Once they pop off the queue. The flights are assigned gates based on availability. 
 
 ## Why I built this
 Whenever I land at O'hare airport here in my hometown of chicago, even if we land early, we end up sitting on the tarmac for at minimum, 30 minutes. There has to be a better way. I decided to make a project that would automatically assign flights to gates as they come in and out of the airport. This is GateCheck. 
