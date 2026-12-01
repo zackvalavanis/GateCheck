@@ -60,17 +60,17 @@ export default function BoxBasic() {
   )) ?? null
 
   return (
-    <>
+    <div className='box-entire-page'>
       <div className='box-page'>
-        {gates.filter((gate) => gate.flights.length > 0).map((gate) => (
+        {gates.filter((gate) => gate.flights.length > 0).sort((a, b) => a.gate_id.localeCompare(b.gate_id, undefined, { numeric: true })).map((gate) => (
           <div key={gate.gate_id}>
-            <Box onClick={() => handleOpenGateModal(gate)} component="section" sx={{ p: 3, border: '1px dashed grey' }}>
+            <Box className='boxes' onClick={() => handleOpenGateModal(gate)} component="section" sx={{ p: 3, border: '1px dashed grey', cursor: 'pointer' }}>
               <p>{gate.gate_id}</p>
             </Box>
           </div>
         ))}
         <GateModal gates={gateMatch} show={gateModalShowing != null} onClose={() => setIsGateModalShowing(null)}></GateModal>
       </div >
-    </>
+    </div>
   );
 }

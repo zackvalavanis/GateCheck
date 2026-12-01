@@ -1,8 +1,21 @@
-# GateCheck
-GateCheck is an application with a C++ backend, built around an interval tree, and a React + TypeScript frontend. It automatically assigns each arriving flight to an open gate at a simulated airport.
+# GateCheck 
+## Interval Search Tree and Min-Heap Priority Queue Flight Assignment Simulator
+GateCheck is an application with a C++ backend, built around an interval tree, priority queue, and a React + TypeScript frontend. It automatically assigns each arriving flight to an open gate at a simulated airport. Each gate at the simulated airport is an interval tree which stores flights as they pop off of the priority queue. Once they pop off the queue. The flights are assigned gates based on availability. 
 
-# Why I built this
-Sitting at the tarmac at the O'hare airport I thought to myself, there has to be a better way. I decided to make a project that would automatically assign flights as they come in and out of the airport. Essentially, flights have an interval of time in which they arrive and depart, and we check each gate to ensure that there is no conflict before assigning it to that particular gate. The MVP of this project will just take in new flights and will not include delays or cancelations. I look forward to building that out more once I get the MVP done. 
+# Introduction
+
+## Why I built this
+Whenever I land at O'hare airport here in my hometown of chicago, even if we land early, we end up sitting on the tarmac for at minimum, 30 minutes. There has to be a better way. I decided to make a project that would automatically assign flights to gates as they come in and out of the airport. This is GateCheck. 
+
+
+Essentially, flights have an interval of time in which they arrive and depart, and we check each gate to ensure that there is no conflict before assigning it to that particular gate. The MVP of this project will just take in new flights and will not include delays or cancelations. I look forward to building that out more once I get the MVP done. 
+
+## Interval Search Tree
+The data structure that I chose for this project was an interval search tree. The interval search tree is a variation on a binary search tree. Each node in an interval search tree stores an interval (lo, high) and a max endpoint that stores the max (high) interval in its subtree inclusive of itself. The interval search tree has many advantages including the abilty to Insert, Find, Delete, Find intersections in Log(N) time. This was the main reason why I picked this data structure for comparing flight arrival and departure times quickly. This also theoretically would help me find a certain flight at a certain gate quickly should I have added that functionality. 
+ 
+# Features
+## Interval Search Tree Operations
+- 
 
 # What it does
 - Loads a day's flight schedule for a gate from a json file (This will eventually load in an external API)
@@ -38,5 +51,7 @@ Frontend:
 
 
 
+# References
 
+https://www.cs.princeton.edu/courses/archive/spr15/cos226/lectures/99GeometricSearch.pdf
 
