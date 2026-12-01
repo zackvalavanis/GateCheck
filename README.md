@@ -94,6 +94,21 @@ void Interval_Tree::Insert_Interval(int a, int b, std::string airport, std::stri
 - Report
   - Just like with the binary search tree I chose to write up a report function that just allows the user to see the tree that we built. It uses in-order recursive traversal to cover each of the nodes in the tree and returns the left trees (low, high and max), the roots (low, high and max), then the right side of the trees(low, high and max). 
 
+```cpp
+std::string Interval_Tree::report(Node *root)
+{
+  if (root == nullptr)
+  {
+    return "";
+  }
+
+  std::string left = report(root->left);
+  std::string here = "(" + std::to_string(root->i.low) + ", " + std::to_string(root->i.high) + ") max = " + std::to_string(root->max) + "\n";
+  std::string right = report(root->right);
+
+  return left + here + right;
+}
+```
 - Interval Overlap
   - Calling interval overlap on the tree is our check if two flights overlap each other. Two intervals are given as arguments to this function. The first check is that theyre at the same airport and the same gate. If they fail either of those checks we can simply return. If they pass we have two nested if statements to check if either: 
 
@@ -103,15 +118,103 @@ void Interval_Tree::Insert_Interval(int a, int b, std::string airport, std::stri
 
   - Either of these being would return true and wed know that there was an overlap between these two flights.   
 
+```cpp
+bool Interval_Tree::Interval_Overlap(const Interval &a, const Interval &b)
+{
+  if (a.gate_id != b.gate_id || a.airport != b.airport)
+  {
+    return false;
+  }
+
+  if (a.gate_id == b.gate_id && a.airport == b.airport)
+  {
+    if (a.high <= b.high && a.high > b.low || b.high <= a.high && b.high > a.low)
+    {
+      return true;
+    }
+  }
+
+  if (a.gate_id == b.gate_id && a.airport == b.airport)
+  {
+    if (a.low >= b.low && a.low < b.high || b.low >= a.low && b.low < a.high)
+    {
+      return true;
+    }
+  }
+  return false;
+}
+```
 
 - Find Conflicts
   - We also can find conflicts of a certain interval. This function takes in an interval(low, high, airport, flight, gate_id). It then creates a vector of intervals which will store all of the intervals that it conflicts with. Intervals are half open so a flight leaving at 10am does not conflict with a flight arriving at 10am. The search calls a helper function which walksthe tree recursively and skips subtrees that cannot contain an overlap. If a nodes max value is less than or equal to the queries start, nothing in that subtree reaches the query so it can be skipped. You can also skip if a nodes start time is greater than or equal to the queries end. Nothing in its right subtree could overlap. Results come back sorted by start time since the recursion is done in order. 
+```cpp
+std::vector<Interval> Interval_Tree::Find_Conflicts(int low, int high, std::string airport, std::string flight, std::string gate_id)
+{
+  std::vector<Interval> out;
+  Find_Helper(root, Interval{low, high, airport, flight, gate_id}, out);
+  return out;
+}
+
+void Interval_Tree::Find_Helper(Node *node, const Interval &q, std::vector<Interval> &out)
+{
+  if (node == nullptr)
+  {
+    return;
+  }
+
+  if (node->max <= q.low)
+  {
+    return;
+  }
+
+  Find_Helper(node->left, q, out);
+
+  if (Interval_Overlap(node->i, q))
+  {
+    out.push_back(node->i);
+  }
+
+  if (node->i.low >= q.high)
+  {
+    return;
+  }
+  Find_Helper(node->right, q, out);
+};
+```
 
 - All Intervals
   - This takes the root of a tree and an empty vector of intervals. It once again traverses recursively using the in order traversal and pushes those intervals onto the vector. The return here is every interval on the tree. 
+```cpp
+std::vector<Interval> Interval_Tree::All_Intervals()
+{
+  std::vector<Interval> out;
+  All_Helper(root, out);
+  return out;
+}
+
+void Interval_Tree::All_Helper(Node *node, std::vector<Interval> &out)
+{
+  if (node == nullptr)
+  {
+    return;
+  }
+
+  All_Helper(node->left, out);
+
+  out.push_back(node->i);
+
+  All_Helper(node->right, out);
+}
+```
 
 - Get Root 
   - Like with the binary search tree implementation we need a way to find the root so we can traverse each of the interval trees. This simply returns that. 
+```cpp
+Node *Interval_Tree::Get_Root()
+{
+  return root;
+}
+```
 
 ### Private: 
 - New Node
