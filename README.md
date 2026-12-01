@@ -1,4 +1,33 @@
 # GateCheck 
+
+## Table of Contents
+- [Introduction](#introduction)
+  - [Why I Built This](#why-i-built-this)
+  - [Interval Search Tree](#interval-search-tree)
+- [Features](#features)
+  - [Application Features](#application-features)
+  - [Interval Search Tree Operations](#interval-search-tree-operations)
+  - [Implementation: Interval Search Tree](#implementation-interval-search-tree)
+    - [Public](#public)
+    - [Private](#private)
+- [File Structure](#file-structure)
+- [Installation / Setup](#installation--setup)
+  - [Prerequisites](#prerequisites)
+  - [1. Clone the Repo](#1-clone-the-repo)
+  - [2. Build the Backend](#2-build-the-backend)
+  - [3. Run the Backend](#3-run-the-backend)
+  - [4. Run the Frontend](#4-run-the-frontend)
+- [Usage](#usage)
+- [Application Demo](#application-demo)
+- [Testing](#testing)
+- [How It Works](#how-it-works)
+  - [The Interval Tree](#the-interval-tree)
+  - [Half-Open Intervals](#half-open-intervals)
+  - [Times](#times)
+- [Tech Stack](#tech-stack)
+- [References](#references)
+
+
 ## Interval Search Tree and Min-Heap Priority Queue Flight Assignment Simulator
 GateCheck is an application with a C++ backend, built around an interval tree, priority queue, and a React + TypeScript frontend. It automatically assigns each arriving flight to an open gate at a simulated airport. Each gate at the simulated airport is an interval tree which stores flights as they pop off of the priority queue. Once they pop off the queue. The flights are assigned gates based on availability. 
 
@@ -33,7 +62,7 @@ Essentially, flights have an interval of time in which they arrive and depart, a
 - **Report** prints the tree in order with each nodes (low, high and max)
 - **Get_Root** returns the tree's root node
 
-###Implementation: Interval Search Tree
+### Implementation: Interval Search Tree
 
 ### Public: 
 
