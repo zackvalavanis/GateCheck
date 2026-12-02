@@ -31,9 +31,3 @@ bool higher(pq_data &a, pq_data &b);
 void percolate_down(pq_data *arr, int n, int i);
 
 void percolate_up(pq_data *arr, int i);
-
-void heapify(pq_data *arr, int n);
-
-void heapsort(pq_data *arr, int n);
-
-void change_priority(pq *queue, int i, float newPriority);

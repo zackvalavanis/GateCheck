@@ -68,7 +68,10 @@ Essentially, flights have an interval of time in which they arrive and depart, a
 - **Get_Root** returns the tree's root node
 
 ### Min-Heap Priority Queue Operations
-
+- **Init:** creates an empty priority queue
+- **Insert:** adds a flight to the priority queue
+- **Peek** shows you the top flight in the queue
+- **Remove** removes a flight from the priority queue
 
 ## Implementation
 
@@ -260,8 +263,6 @@ Node *Interval_Tree::Get_Root()
 - Update Maximum
 - Find Helper
 - All Helper
-
-
 
 
 ### Min-Heap Priority Queue Implementation
