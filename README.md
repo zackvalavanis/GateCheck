@@ -375,7 +375,7 @@ void percolate_down(pq_data *arr, int n, int i)
 
 ```
 GateCheck/
-├── Backend/
+├── backend/
 │   ├── app/
 │   │   ├── main.cpp
 │   │   └── server.cpp
@@ -470,6 +470,26 @@ Then open http://localhost:5173
 
 
 ## Testing
+All the tests are written in the test_app.cpp file. The Interval Tree is what is tested in that file. There are 10 tests that covers the scope of many of the edge cases. 
+
+```bash
+cd build 
+./run_tests
+```
+
+
+| Test | What it Checks |
+
+| 1 | NewNodeSetsFields | tests if a node stores its intervals correctly | 
+| 2 | InsertIntoEmptyTree |
+| 3 | SmallerGoesLeft |
+| 4 | EqualOrLargerGoesRight |
+| 5 | MaxUpdatesWithLargerHigh |
+| 6 | FindConflictsOnEmptyTree |
+| 7 | BackToBackFlightsDontConflict | 
+| 8 | OverlappingFlightsSameGateConflict |
+| 9 | OverlappingTimesDifferentGatesNoConflict |
+| 10 | AllIntervalsComeBackSorted |
 
 
 ## Tech Stack
@@ -479,13 +499,19 @@ Backend
 Frontend:
 - React, Typescript, VITE
 
-# References
+## References
 
-https://www.cs.princeton.edu/courses/archive/spr15/cos226/lectures/99GeometricSearch.pdf
-https://itsmattgeorge.com/blog/the-interval-tree
-https://github.com/yhirose/cpp-httplib
-https://yhirose.github.io/cpp-httplib/en/
+### Interval Tree
+- https://www.cs.princeton.edu/courses/archive/spr15/cos226/lectures/99GeometricSearch.pdf
+- https://itsmattgeorge.com/blog/the-interval-tree
 
+### Server & JSON
+- https://github.com/yhirose/cpp-httplib
+- https://yhirose.github.io/cpp-httplib/en/
+
+### Testing
+- https://imperialcollegelondon.github.io/unit_testing_Cpp/aio/index.html
+- https://learn.microsoft.com/en-us/visualstudio/test/walkthrough-writing-unit-tests-for-cpp-dlls?view=visualstudio
 
 
 
