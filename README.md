@@ -20,6 +20,7 @@
   - [3. Run the Backend](#3-run-the-backend)
   - [4. Run the Frontend](#4-run-the-frontend)
 - [Usage](#usage)
+- [Complexity](#complexity)
 - [Application Demo](#application-demo)
 - [Testing](#testing)
 - [Tech Stack](#tech-stack)
@@ -479,7 +480,7 @@ Then open http://localhost:5173
 | 5 | Report | O(n) | O(n) |
 | 6 | Get Root | O(1) | O(1) |
 
-> Gatechecks hit the worst case in practice, but this will be improved on further build out of application.
+> Gatecheck hits the worst case in practice, but this will be improved on further build out of application.
 
 
 ## Testing
