@@ -23,6 +23,7 @@
 - [Application Demo](#application-demo)
 - [Complexity](#complexity)
 - [Testing](#testing)
+- [Future Improvements](#future-improvements)
 - [Tech Stack](#tech-stack)
 - [References](#references)
 
@@ -503,6 +504,18 @@ cd backend/build
 | 8 | OverlappingFlightsSameGateConflict | tests whether two flights that overlap at the same gate cause a conflict |
 | 9 | OverlappingTimesDifferentGatesNoConflict | tests whether two flights that overlap in time but different gates does not cause a conflict | 
 | 10 | AllIntervalsComeBackSorted | tests that the all intervals function returns a list of flights in order of arrival |
+
+
+## Future Improvements
+- I plan to build this project out much further. Some of the items id like to complete are listed below:
+
+1. Add a full self balancing portion of the tree so we can achieve log(n) on our interval tree inserts, O(kLogN) to find conflicts. 
+
+2. I'd like to add a visually appealing flight simulator and show a flight map. Once the flights on that map land, they will get assigned a gate at a simulated real airport.
+
+3. Add the ability to choose actual airports, get the gates for that airport and live flight data with an API. This will allow the frontend user to pick an airport and see live flights come in with a simulated gate assignment done by the backend. 
+
+4. I want to add a fix for delayed, cancelled or re-routed flights and I think it could go even further by showing multiple airports, with a reroute causing that flight to land and get assigned a gate at another airport. 
 
 
 ## Tech Stack
