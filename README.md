@@ -478,7 +478,7 @@ cd build
 ```
 
 | Test | What it Checks |
-
+|---|---|
 | 1 | NewNodeSetsFields | tests if a node stores its intervals correctly | 
 | 2 | InsertIntoEmptyTree | tests that a node can be inserted onto an empty tree |
 | 3 | SmallerGoesLeft | tests that when a smaller interval is added that it moves to the left subtree |
