@@ -477,19 +477,18 @@ cd build
 ./run_tests
 ```
 
-
 | Test | What it Checks |
 
 | 1 | NewNodeSetsFields | tests if a node stores its intervals correctly | 
-| 2 | InsertIntoEmptyTree |
-| 3 | SmallerGoesLeft |
-| 4 | EqualOrLargerGoesRight |
-| 5 | MaxUpdatesWithLargerHigh |
-| 6 | FindConflictsOnEmptyTree |
-| 7 | BackToBackFlightsDontConflict | 
-| 8 | OverlappingFlightsSameGateConflict |
-| 9 | OverlappingTimesDifferentGatesNoConflict |
-| 10 | AllIntervalsComeBackSorted |
+| 2 | InsertIntoEmptyTree | tests that a node can be inserted onto an empty tree |
+| 3 | SmallerGoesLeft | tests that when a smaller interval is added that it moves to the left subtree |
+| 4 | EqualOrLargerGoesRight | tests that when the high value is >= the node is added to the right subtree | 
+| 5 | MaxUpdatesWithLargerHigh | tests whether the max updates to the largest value in its subtree | 
+| 6 | FindConflictsOnEmptyTree | tests whether the conflict vector is empty if no conflicts are found | 
+| 7 | BackToBackFlightsDontConflict |  tests whether a flights departing at the same time as a plane arriving doesn't cause conflict |
+| 8 | OverlappingFlightsSameGateConflict | tests whether two flights that overlap at the same gate cause a conflict |
+| 9 | OverlappingTimesDifferentGatesNoConflict | tests whether two flights that overlap in time but different gates does not cause a conflict | 
+| 10 | AllIntervalsComeBackSorted | tests that the all intervals function returns a list of flights in order of arrival |
 
 
 ## Tech Stack
