@@ -469,6 +469,19 @@ Then open http://localhost:5173
 > ADD OUTSIDE SOURCE HERE MOST LIKELY A WORD DOCUMENT
 
 
+## Complexity
+| # | Operation | Average Case | Worst Case |
+|---|---|---|---|
+| 1 | Insert | O(Log n) | O(n) |
+| 2 | Find Conflicts | O(k Log n) | O(n) |
+| 3 | Interval Overlap | O(1) | O(1) |
+| 4 | All Intervals | O(n) | O(n) |
+| 5 | Report | O(n) | O(n) |
+| 6 | Get Root | O(1) | O(1) |
+
+> Gatechecks hit the worst case in practice, but this will be improved on further build out of application.
+
+
 ## Testing
 All the tests are written in the test_app.cpp file. The Interval Tree is what is tested in that file. There are 10 tests that covers the scope of many of the edge cases. 
 
@@ -482,7 +495,7 @@ cd build
 | 1 | NewNodeSetsFields | tests if a node stores its intervals correctly | 
 | 2 | InsertIntoEmptyTree | tests that a node can be inserted onto an empty tree |
 | 3 | SmallerGoesLeft | tests that when a smaller interval is added that it moves to the left subtree |
-| 4 | EqualOrLargerGoesRight | tests that when the high value is >= the node is added to the right subtree | 
+| 4 | EqualOrLargerGoesRight | tests that when the low value is >= the nodes low, it is added to the right subtree | 
 | 5 | MaxUpdatesWithLargerHigh | tests whether the max updates to the largest value in its subtree | 
 | 6 | FindConflictsOnEmptyTree | tests whether the conflict vector is empty if no conflicts are found | 
 | 7 | BackToBackFlightsDontConflict |  tests whether a flights departing at the same time as a plane arriving doesn't cause conflict |
