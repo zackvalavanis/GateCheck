@@ -32,7 +32,7 @@ GateCheck is a flight-to-gate assignment simulator with a C++ backend, built aro
 Whenever I land at O'hare airport here in my hometown of chicago, even if we land early, we end up sitting on the tarmac for at minimum, 30 minutes. There has to be a better way. I decided to make a project that would automatically assign flights to gates as they come in and out of the airport. This is GateCheck. 
 
 ### Interval Search Tree
-The data structure that I chose for this project was an interval search tree. The interval search tree is a variant of a binary search tree. Each node in an interval search tree stores a half open interval [low, high) ordered by its low endpoint, plus one extra field: max. Max is the largest "high" endpoint anywhere in that node's subtree. This one field is what makes the interval tree interesting. When searching for overlaps, if a subtree's max is at or before the query's start, nothing in it can overlap so the whole subtree is skipped. This lets a balanced tree insert and delete in O(Log N). It also allows finding all k intervals overlapping in O(Log N + k). I chose this because assigning a flight to a gate seems like the perfect fit for this data structure. We can compare flight arrival and departure times quickly. This also theoretically would help me find a certain flight at a certain gate quickly should I have added that functionality. 
+The data structure that I chose for this project was an interval search tree. The interval search tree is a variant of a binary search tree. Each node in an interval search tree stores a half open interval [low, high) ordered by its low endpoint, plus one extra field: max. Max is the largest "high" endpoint anywhere in that node's subtree. This one field is what makes the interval tree interesting. When searching for overlaps, if a subtree's max is at or before the query's start, nothing in it can overlap so the whole subtree is skipped. This lets a balanced tree insert and delete in O(Log N). It also allows finding all k intervals overlapping in O(Log N + k). The tree that I built during this project is not self balancing, so the worst case is O(n). This is something I look to improve on as the project becomes more robust. I chose this because assigning a flight to a gate seems like the perfect fit for this data structure. We can compare flight arrival and departure times quickly. This also theoretically would help me find a certain flight at a certain gate quickly should I have added that functionality. 
 
 Essentially, flights have an interval of time in which they arrive and depart, and we check each gate to ensure that there is no conflict before assigning it to that particular gate. The MVP of this project will just take in new flights and will not include delays or cancelations. I look forward to building that out more once I get the MVP done. 
  
@@ -66,17 +66,12 @@ Essentially, flights have an interval of time in which they arrive and depart, a
 - **All Intervals** returns every interval in the tree, sorted by start time
 - **Report** prints the tree in order with each nodes (low, high and max)
 - **Get_Root** returns the tree's root node
-- **New Node** allocates a node for an interval and sets its max to its high
-- **Destructor** Frees up every node in the tree
-- **Update Maximum** Updates the maximum value to the largest high value in the subtree
-- **Find Helper** recursive search used by Find Conflicts (shown above)
-- **All Helper** recursive in-order traversal used by All Intervals (shown above)
 
 ### Min-Heap Priority Queue Operations
 - **Init:** creates an empty priority queue
-- **Insert:** adds a flight to the priority queue
+- **Insert:** adds a flight to the priority queue based on flight arrival time
 - **Peek** shows you the top flight in the queue
-- **Remove** removes a flight from the priority queue
+- **Remove** removes and returns the earliest arriving flight time
 
 ## Implementation
 
@@ -263,12 +258,11 @@ Node *Interval_Tree::Get_Root()
 ```
 
 #### Private: 
-- New Node
-- Destructor
-- Update Maximum
-- Find Helper
-- All Helper
-
+- **New Node** allocates a node for an interval and sets its max to its high
+- **Destructor** Frees up every node in the tree
+- **Update Maximum** Updates the maximum value to the largest high value in the subtree
+- **Find Helper** recursive search used by Find Conflicts (shown above)
+- **All Helper** recursive in-order traversal used by All Intervals (shown above)
 
 ### Min-Heap Priority Queue Implementation
 - Initiate Prioirty Queue
@@ -363,7 +357,7 @@ void percolate_down(pq_data *arr, int n, int i)
       child = right;
     }
 
-    if (arr[i].priority < arr[child].priority || // This can be replaced by our higher function.
+    if (arr[i].priority < arr[child].priority ||
         (arr[i].priority == arr[child].priority &&
          arr[i].order < arr[child].order))
     {
