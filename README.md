@@ -507,7 +507,7 @@ cd backend/build
 
 
 ## Future Improvements
-- I plan to build this project out much further. Some of the items id like to complete are listed below:
+I plan to build this project out much further. Some of the items id like to complete are listed below:
 
 1. Add a full self balancing portion of the tree so we can achieve log(n) on our interval tree inserts, O(kLogN) to find conflicts. 
 
