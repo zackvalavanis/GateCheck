@@ -377,37 +377,37 @@ void percolate_down(pq_data *arr, int n, int i)
 ```
 GateCheck/
 ├── backend/
-│   ├── app/
+│   ├── app/                 # Server and terminal simulator
 │   │   ├── main.cpp
 │   │   └── server.cpp
-│   ├── build/
+│   ├── build/               # Build output and executables
 │   │   ├── Make
 │   │   ├── run_app
 │   │   ├── run_server
 │   │   └── run_tests
-│   ├── code/
+│   ├── code/                # Data structures: interval tree & priority queue
 │   │   ├── interval_tree.cpp
 │   │   ├── interval_tree.h
 │   │   ├── priority_queue.cpp
 │   │   └── priority_queue.h
-│   ├── data/
+│   ├── data/                # JSON data for flights and ohare gates 
 │   │   ├── flights.json
 │   │   └── ord.json
-│   ├── tests/
+│   ├── tests/               # Tests
 │   │   └── test_app.cpp
-│   └── third_party/          # server & json 
+│   └── third_party/         # Server & json libraries 
 │       ├── httplib.h
 │       └── json.hpp
-└── gatecheck-frontend/
+└── gatecheck-frontend/      # React typescript frontend
     └── src/
         ├── assets/
-        ├── screens/
+        ├── screens/         # Pages
         │   ├── AirportSim/
         │   ├── Footer/
         │   ├── Header/
         │   ├── HomePage/
         │   └── Structures/
-        ├── types/
+        ├── types/           # Types 
         │   └── types.ts
         ├── app.tsx
         ├── app.css
