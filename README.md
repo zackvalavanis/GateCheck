@@ -20,8 +20,8 @@
   - [3. Run the Backend](#3-run-the-backend)
   - [4. Run the Frontend](#4-run-the-frontend)
 - [Usage](#usage)
-- [Complexity](#complexity)
 - [Application Demo](#application-demo)
+- [Complexity](#complexity)
 - [Testing](#testing)
 - [Tech Stack](#tech-stack)
 - [References](#references)
@@ -487,7 +487,7 @@ Then open http://localhost:5173
 All the tests are written in the test_app.cpp file. The Interval Tree is what is tested in that file. There are 10 tests that covers the scope of many of the edge cases. 
 
 ```bash
-cd build 
+cd backend/build 
 ./run_tests
 ```
 
