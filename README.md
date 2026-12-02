@@ -477,7 +477,7 @@ cd build
 ./run_tests
 ```
 
-| Test | What it Checks |
+| # | Test | What it Checks |
 |---|---|---|
 | 1 | NewNodeSetsFields | tests if a node stores its intervals correctly | 
 | 2 | InsertIntoEmptyTree | tests that a node can be inserted onto an empty tree |
