@@ -492,6 +492,14 @@ gates["B12"].Insert_Interval(1, 3, "ORD", "UA7", "B12");
 gates["C4"].Insert_Interval(4, 5, "ORD", "UA99", "C4");
 ```
 Report all of our flights (low, high) and max
+Reporting....
+(1, 2) max = 14
+(1, 3) max = 3
+(2, 3) max = 14
+(3, 5) max = 14
+(3, 4) max = 6
+(3, 6) max = 6
+(12, 14) max = 14
 ```cpp
   std::cout << gates["B12"].report(gates["B12"].Get_Root()) << std::endl;
 ```
@@ -501,10 +509,39 @@ Check if two intervals overlap each other. The first one will be false and the s
   std::cout << (gates["B12"].Interval_Overlap({1, 5}, {2, 3}) ? "True" : "False") << std::endl;
 ```
 
+Find conflicts shows you all conflicts with a certain interval. Here we see if we have any conflicts which will produce: 
+Conflicts with (4, 5):
+(3, 5, ORD, UA3, B12)
+(3, 6, ORD, UA6, B12)
+```cpp
+  std::cout << "Conflicts with (4, 5):\n";
+  for (const Interval &iv : gates["B12"].Find_Conflicts(4, 5, "ORD", "", "B12"))
+    std::cout << "(" << iv.low << ", " << iv.high << ", " << iv.airport << ", " << iv.flight << ", " << iv.gate_id << ")\n";
+```
 
+This will show us every Interval in our tree.
+All intervals:
+(1, 2, ORD, UA1, B12)
+(1, 3, ORD, UA7, B12)
+(2, 3, ORD, UA2, B12)
+(3, 5, ORD, UA3, B12)
+(3, 4, ORD, UA5, B12)
+(3, 6, ORD, UA6, B12)
+(12, 14, ORD, UA4, B12)
+```cpp
+std::cout << "All intervals:\n";
+  for (const Interval &iv : gates["B12"].All_Intervals())
+    std::cout << "(" << iv.low << ", " << iv.high << ", " << iv.airport << ", " << iv.flight << ", " << iv.gate_id << ")\n";
+```
 
-
-
+Similarly this shows us a different gates flights
+C4 intervals:
+(4, 5, ORD, UA99, C4)
+```cpp
+  std::cout << "C4 intervals:\n";
+  for (const Interval &iv : gates["C4"].All_Intervals())
+    std::cout << "(" << iv.low << ", " << iv.high << ", " << iv.airport << ", " << iv.flight << ", " << iv.gate_id << ")\n";
+```
 
 
 ### Frontend Usage

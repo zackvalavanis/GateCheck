@@ -22,9 +22,6 @@ int main()
   std::cout << (gates["B12"].Interval_Overlap({1, 2}, {2, 3}) ? "True" : "False") << std::endl;
   std::cout << (gates["B12"].Interval_Overlap({1, 5}, {2, 3}) ? "True" : "False") << std::endl;
 
-  std::cout << "Reporting...." << std::endl;
-  std::cout << gates["B12"].report(gates["B12"].Get_Root()) << std::endl;
-
   std::cout << "Conflicts with (4, 5):\n";
   for (const Interval &iv : gates["B12"].Find_Conflicts(4, 5, "ORD", "", "B12"))
     std::cout << "(" << iv.low << ", " << iv.high << ", " << iv.airport << ", " << iv.flight << ", " << iv.gate_id << ")\n";
