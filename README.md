@@ -600,16 +600,20 @@ The bottom of this page will allow you to toggle pages on the frontend to see mo
 
 The top of the page will also allow you to filter per gate.
 
-<img width="61" height="1125" alt="Screenshot 2026-12-02 at 7 00 32 PM" src="https://github.com/user-attachments/assets/7b31817e-c603-4d8f-83ca-b95c2b08ece2" />
+Here is me picking Gate C10: 
+
 <img width="1775" height="888" alt="Screenshot 2026-12-02 at 7 00 09 PM" src="https://github.com/user-attachments/assets/8a3275b4-99dd-4754-a106-772b8a2668a1" />
 
+Here is me picking Gate H16:
 
-
+<img width="1775" height="803" alt="Screenshot 2026-12-02 at 7 02 48 PM" src="https://github.com/user-attachments/assets/e8b9f01a-1fd2-4fbb-9da6-5760dddce940" />
 
 
 ### Airport Simulation Page
 
-In addition, I created an "airport simulation page" and this is what the user will see before the backend server runs. 
+In addition, I created an "airport simulation page". I created this page to eventually house a live map of flights. For now, I chose to represent the gates as boxes. These gates will populate as they are used.
+
+This is what the user will see before the backend server runs.
 
 <img width="1786" height="998" alt="Screenshot 2026-12-02 at 6 52 16 PM" src="https://github.com/user-attachments/assets/dbdbe156-51db-4897-ab71-e2c3a71301ce" />
 
@@ -617,7 +621,15 @@ Immediately following the backend server being run, the airport simulation page 
 
 <img width="1781" height="1008" alt="Screenshot 2026-12-02 at 6 56 02 PM" src="https://github.com/user-attachments/assets/38b32ad5-b79a-43e0-b4eb-c8f70fb8596f" />
 
+The user can also click on any of the gates to see a modal with all of that gates flights. 
 
+Here is me clicking on Gate C29: 
+
+<img width="1325" height="530" alt="Screenshot 2026-12-02 at 7 05 16 PM" src="https://github.com/user-attachments/assets/8772870a-2721-4f18-accf-5e1a97a82167" />
+
+Here is me clicking on Gate E7: 
+
+<img width="1147" height="526" alt="Screenshot 2026-12-02 at 7 05 49 PM" src="https://github.com/user-attachments/assets/298f0e08-439d-467b-9ce7-ebe18320be7b" />
 
 
 ## Complexity
