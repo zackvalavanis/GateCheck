@@ -570,6 +570,19 @@ C4 intervals:
 
 ### Frontend Usage
 
+This runs the backend 
+```bash
+cd backend/build
+./run_server
+```
+In a separate terminal run this to start the frontend. 
+```bash
+cd gatecheck-frontend
+pnpm dev
+```
+
+
+Once this is up you will be able to navigate the frontend which will be covered more in depth in the application demo. 
 
 ## Application Demo 
 > ADD OUTSIDE SOURCE HERE MOST LIKELY A WORD DOCUMENT
