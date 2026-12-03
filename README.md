@@ -475,11 +475,14 @@ cd backend/build
 
 In the main.cpp file here is a list of things that you can do: 
 
-**1. Create a map that stores one interval tree per gate, looked up by gate ID. It starts empty.
+**1. Create One Interval Tree Per Gate**
+- Creates a map that stores one interval tree per gate, looked up by gate ID. It starts empty.
+
 ```cpp
 std::map<std::string, Interval_Tree> gates;
 ```
-**2. Insert Flights.** Insert Intervals onto that tree. Notice UA3 (3–5), UA5 (3–4) and UA6 (3–6) are all  as well as UA1 (1–2) and UA7 (1–3) are overlapping. We will come back to this when we find conflicts. 
+**2. Insert Flights.** 
+- Insert Intervals onto that tree. Notice UA3 (3–5), UA5 (3–4) and UA6 (3–6) are all  as well as UA1 (1–2) and UA7 (1–3) are overlapping. We will come back to this when we find conflicts. 
 
 ```cpp
 gates["B12"].Insert_Interval(1, 2, "ORD", "UA1", "B12");
@@ -491,7 +494,8 @@ gates["B12"].Insert_Interval(3, 6, "ORD", "UA6", "B12");
 gates["B12"].Insert_Interval(1, 3, "ORD", "UA7", "B12");
 gates["C4"].Insert_Interval(4, 5, "ORD", "UA99", "C4");
 ```
-**3. Report the tree** Report all of our flights (low, high) and max
+**3. Report the tree** 
+- Report all of our flights (low, high) and max
 ```cpp
   std::cout << gates["B12"].report(gates["B12"].Get_Root()) << std::endl;
 ```
@@ -507,7 +511,8 @@ Reporting....
 (12, 14) max = 14
 ```
 
-**4. Check whether two intervals overlap** Check if two intervals overlap each other. 
+**4. Check whether two intervals overlap** 
+- Check if two intervals overlap each other. 
 ```cpp
   std::cout << (gates["B12"].Interval_Overlap({1, 2}, {2, 3}) ? "True" : "False") << std::endl;
   std::cout << (gates["B12"].Interval_Overlap({1, 5}, {2, 3}) ? "True" : "False") << std::endl;
@@ -518,7 +523,8 @@ false
 true
 ```
 
-**5. Find Conflicts** Find conflicts shows you all conflicts with a certain interval. 
+**5. Find Conflicts** 
+- Find conflicts shows you all conflicts with a certain interval. 
 
 ```cpp
   std::cout << "Conflicts with (4, 5):\n";
@@ -531,7 +537,8 @@ Conflicts with (4, 5):
 (3, 6, ORD, UA6, B12)
 ```
 
-**6. List every flight** This will show us every Interval in our tree.
+**6. List every flight** 
+- This will show us every Interval in our tree.
 ```cpp
 std::cout << "All intervals:\n";
   for (const Interval &iv : gates["B12"].All_Intervals())
@@ -548,7 +555,8 @@ All intervals:
 (12, 14, ORD, UA4, B12)
 ```
 
-**7. Similarly this shows us a different gates flights
+**7. All Intervals**
+- Similarly this shows us a different gates flights
 ```cpp
   std::cout << "C4 intervals:\n";
   for (const Interval &iv : gates["C4"].All_Intervals())
