@@ -585,7 +585,14 @@ pnpm dev
 Once this is up you will be able to navigate the frontend which will be covered more in depth in the application demo. 
 
 ## Application Demo 
-> ADD OUTSIDE SOURCE HERE MOST LIKELY A WORD DOCUMENT
+On load of the frontend without the server in the backend, here is what the user will see on the main page. 
+
+<img width="1779" height="1004" alt="Screenshot 2026-12-02 at 6 50 20 PM" src="https://github.com/user-attachments/assets/3b3ce510-8dce-4771-b691-bc145b9f585b" />
+
+In addition, I created an "airport simulation page" and this is what the user will see before the backend server runs. 
+
+<img width="1786" height="998" alt="Screenshot 2026-12-02 at 6 52 16 PM" src="https://github.com/user-attachments/assets/dbdbe156-51db-4897-ab71-e2c3a71301ce" />
+
 
 
 ## Complexity
