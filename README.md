@@ -466,6 +466,49 @@ Then open http://localhost:5173
 
 ## Usage
 
+### Backend Usage
+This will run everything in the main.cpp file
+```bash
+cd backend/build
+./run_app 
+```
+
+In the main.cpp file here is a list of things that you can do: 
+
+Create a map that stores one interval tree per gate, looked up by gate ID. It starts empty.
+```cpp
+std::map<std::string, Interval_Tree> gates;
+```
+Insert Intervals onto that tree. Notice UA3 (3–5), UA5 (3–4) and UA6 (3–6) are all  as well as UA1 (1–2) and UA7 (1–3) are overlapping. We will come back to this when we find conflicts. 
+
+```cpp
+gates["B12"].Insert_Interval(1, 2, "ORD", "UA1", "B12");
+gates["B12"].Insert_Interval(2, 3, "ORD", "UA2", "B12");
+gates["B12"].Insert_Interval(3, 5, "ORD", "UA3", "B12");
+gates["B12"].Insert_Interval(12, 14, "ORD", "UA4", "B12");
+gates["B12"].Insert_Interval(3, 4, "ORD", "UA5", "B12");
+gates["B12"].Insert_Interval(3, 6, "ORD", "UA6", "B12");
+gates["B12"].Insert_Interval(1, 3, "ORD", "UA7", "B12");
+gates["C4"].Insert_Interval(4, 5, "ORD", "UA99", "C4");
+```
+Report all of our flights (low, high) and max
+```cpp
+  std::cout << gates["B12"].report(gates["B12"].Get_Root()) << std::endl;
+```
+Check if two intervals overlap each other. The first one will be false and the second true
+```cpp
+  std::cout << (gates["B12"].Interval_Overlap({1, 2}, {2, 3}) ? "True" : "False") << std::endl;
+  std::cout << (gates["B12"].Interval_Overlap({1, 5}, {2, 3}) ? "True" : "False") << std::endl;
+```
+
+
+
+
+
+
+
+### Frontend Usage
+
 
 ## Application Demo 
 > ADD OUTSIDE SOURCE HERE MOST LIKELY A WORD DOCUMENT
@@ -480,6 +523,9 @@ Then open http://localhost:5173
 | 4 | All Intervals | O(n) | O(n) |
 | 5 | Report | O(n) | O(n) |
 | 6 | Get Root | O(1) | O(1) |
+
+O(N) space complexity with one node per flight. 
+
 
 > Gatecheck hits the worst case in practice, but this will be improved on further build out of application.
 
@@ -539,7 +585,8 @@ Frontend:
 - https://imperialcollegelondon.github.io/unit_testing_Cpp/aio/index.html
 - https://learn.microsoft.com/en-us/visualstudio/test/walkthrough-writing-unit-tests-for-cpp-dlls?view=visualstudio
 
-
+### Priority Queue
+- Adapted from our in class priority queue assignment
 
 
 
