@@ -585,13 +585,38 @@ pnpm dev
 Once this is up you will be able to navigate the frontend which will be covered more in depth in the application demo. 
 
 ## Application Demo 
+### Home Page
 On load of the frontend without the server in the backend, here is what the user will see on the main page. 
 
 <img width="1779" height="1004" alt="Screenshot 2026-12-02 at 6 50 20 PM" src="https://github.com/user-attachments/assets/3b3ce510-8dce-4771-b691-bc145b9f585b" />
 
+Immediately after the server starts running, each flight is popped off of the priority queue and assigned a gate based on availability. This calls the backend one by one until the queue is empty. 
+
+<img width="1794" height="1011" alt="Screenshot 2026-12-02 at 6 53 59 PM" src="https://github.com/user-attachments/assets/7d5dffaa-234e-47ff-b030-b621b586eb97" />
+
+The bottom of this page will allow you to toggle pages on the frontend to see more flights. each page holds 50 separate flights. 
+
+<img width="1789" height="606" alt="Screenshot 2026-12-02 at 6 59 07 PM" src="https://github.com/user-attachments/assets/9ae01c6e-3e37-4899-bf62-7f7101d061fc" />
+
+The top of the page will also allow you to filter per gate.
+
+<img width="61" height="1125" alt="Screenshot 2026-12-02 at 7 00 32 PM" src="https://github.com/user-attachments/assets/7b31817e-c603-4d8f-83ca-b95c2b08ece2" />
+<img width="1775" height="888" alt="Screenshot 2026-12-02 at 7 00 09 PM" src="https://github.com/user-attachments/assets/8a3275b4-99dd-4754-a106-772b8a2668a1" />
+
+
+
+
+
+### Airport Simulation Page
+
 In addition, I created an "airport simulation page" and this is what the user will see before the backend server runs. 
 
 <img width="1786" height="998" alt="Screenshot 2026-12-02 at 6 52 16 PM" src="https://github.com/user-attachments/assets/dbdbe156-51db-4897-ab71-e2c3a71301ce" />
+
+Immediately following the backend server being run, the airport simulation page will also populate. As each new gate is used it will show up on the page. 
+
+<img width="1781" height="1008" alt="Screenshot 2026-12-02 at 6 56 02 PM" src="https://github.com/user-attachments/assets/38b32ad5-b79a-43e0-b4eb-c8f70fb8596f" />
+
 
 
 
