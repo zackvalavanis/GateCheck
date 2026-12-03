@@ -632,6 +632,11 @@ Here is me clicking on Gate E7:
 <img width="1147" height="526" alt="Screenshot 2026-12-02 at 7 05 49 PM" src="https://github.com/user-attachments/assets/298f0e08-439d-467b-9ce7-ebe18320be7b" />
 
 
+### Strengths of the Interval Tree
+
+Every time a flight is popped from the min-heap priority queue, the backend has to ask each gate if there will be any overlap in the flights time window. Checking every single flight at every gate would mean scanning every gates entire tree. The interval tree helps to reduce that work by storing a max value for each subtree. This allows us to skip much of the tree that end before a new flight arrives. I built this project to be half open which means a flight leaving at 8am does not conflict with a flight arriving at 8am. Every single gate is filled this way and by looking at the data, you can see that no overlap is found on any of the gates. 
+
+
 ## Complexity
 | # | Operation | Average Case | Worst Case |
 |---|---|---|---|
